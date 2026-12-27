@@ -862,17 +862,19 @@
 
     const navLinksHtml = NAV_PAGES.map((page) => {
       const isActive = highlighted === page;
-      return `<a href="${PAGE_SEO[page].hash}" data-nav="${page}" class="nav-link${isActive ? ' is-active' : ''}"${isActive ? ' aria-current="page"' : ''}>${escapeHtml(PAGE_SEO[page].label)}</a>`;
+      const href = page === 'home' ? './' : PAGE_SEO[page].hash;
+      return `<a href="${href}" data-nav="${page}" class="nav-link${isActive ? ' is-active' : ''}"${isActive ? ' aria-current="page"' : ''}>${escapeHtml(PAGE_SEO[page].label)}</a>`;
     }).join('');
 
     const mobileLinksHtml = NAV_PAGES.map((page) => {
       const isActive = highlighted === page;
-      return `<a href="${PAGE_SEO[page].hash}" data-nav="${page}" class="mobile-nav-link${isActive ? ' is-active' : ''}"${isActive ? ' aria-current="page"' : ''}>${escapeHtml(PAGE_SEO[page].label)}</a>`;
+      const href = page === 'home' ? './' : PAGE_SEO[page].hash;
+      return `<a href="${href}" data-nav="${page}" class="mobile-nav-link${isActive ? ' is-active' : ''}"${isActive ? ' aria-current="page"' : ''}>${escapeHtml(PAGE_SEO[page].label)}</a>`;
     }).join('');
 
     headerEl.innerHTML = `
       <div class="container header-inner">
-        <a href="#home" data-nav="home" class="brand-wordmark">${escapeHtml(state.content.info.name)}</a>
+        <a href="./" data-nav="home" class="brand-wordmark">${escapeHtml(state.content.info.name)}</a>
         <nav class="desktop-nav" aria-label="Primary navigation">
           ${navLinksHtml}
         </nav>
@@ -2351,14 +2353,36 @@
   /* ------------------------------------------------------------------------
      Navigation, Scroll Effects & Initialization
      ------------------------------------------------------------------------ */
+  function getCleanBasePath() {
+    const p = window.location.pathname.replace(/(index|about|menu|contact|admin)\.html$/i, '');
+    return p || '/';
+  }
+
   function navigate(page) {
     if (!PAGE_SEO[page]) page = 'home';
     state.currentPage = page;
     state.mobileMenuOpen = false;
     if (page === 'home') state.scrollActivePage = 'home';
-    if (window.location.hash !== PAGE_SEO[page].hash) {
-      window.location.hash = PAGE_SEO[page].hash;
+
+    const basePath = getCleanBasePath();
+    try {
+      if (page === 'home') {
+        const cleanUrl = basePath;
+        if (window.location.pathname + window.location.hash !== cleanUrl) {
+          window.history.pushState({ page: 'home' }, '', cleanUrl);
+        }
+      } else {
+        const targetUrl = `${basePath}${PAGE_SEO[page].hash}`;
+        if (window.location.pathname + window.location.hash !== targetUrl) {
+          window.history.pushState({ page }, '', targetUrl);
+        }
+      }
+    } catch {
+      if (page !== 'home' && window.location.hash !== PAGE_SEO[page].hash) {
+        window.location.hash = PAGE_SEO[page].hash;
+      }
     }
+
     renderApp();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -2465,7 +2489,7 @@
     });
   }
 
-  window.addEventListener('hashchange', () => {
+  function handleLocationChange() {
     const next = getInitialPage();
     if (next !== state.currentPage) {
       state.currentPage = next;
@@ -2473,7 +2497,10 @@
       renderApp();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  });
+  }
+
+  window.addEventListener('hashchange', handleLocationChange);
+  window.addEventListener('popstate', handleLocationChange);
 
   window.addEventListener('scroll', handleScroll, { passive: true });
   window.addEventListener(

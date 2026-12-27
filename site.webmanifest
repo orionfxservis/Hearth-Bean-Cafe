@@ -1,0 +1,27 @@
+{
+  "name": "Hearth & Bean Café",
+  "short_name": "Hearth & Bean",
+  "description": "A welcoming neighbourhood café serving freshly brewed coffee, seasonal kitchen favourites, and a little warmth in every visit.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5EBDD",
+  "theme_color": "#6F4E37",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

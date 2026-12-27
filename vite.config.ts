@@ -22,6 +22,8 @@ export default defineConfig(() => {
             'script.js',
             'robots.txt',
             'sitemap.xml',
+            'favicon.ico',
+            'site.webmanifest',
           ]) {
             const src = path.resolve(__dirname, file);
             if (fs.existsSync(src)) {
