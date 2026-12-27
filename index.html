@@ -8,6 +8,7 @@
       name="description"
       content="A welcoming neighbourhood café serving freshly brewed coffee, seasonal kitchen favourites, and a little warmth in every visit."
     />
+    <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://yourcafe-domain.com/" />
     <link
       rel="icon"
@@ -24,6 +25,7 @@
       content="A welcoming neighbourhood café serving freshly brewed coffee, seasonal kitchen favourites, and a little warmth in every visit."
     />
     <meta property="og:url" content="https://yourcafe-domain.com/" />
+    <meta property="og:image" content="assets/hero-cafe-interior.jpg" />
 
     <!-- Twitter Card Metadata -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -41,21 +43,21 @@
       rel="stylesheet"
     />
 
-    <!-- Schema.org LocalBusiness / CafeOrCoffeeShop Structured Data (Update placeholders before publishing) -->
+    <!-- LocalBusiness / CafeOrCoffeeShop Structured Data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "CafeOrCoffeeShop",
         "name": "Hearth & Bean Café",
-        "description": "A neighborhood café serving specialty coffee, breakfast, lunch, desserts, and light meals.",
+        "description": "A welcoming neighbourhood café serving freshly brewed coffee, seasonal kitchen favourites, and a little warmth in every visit.",
         "url": "https://yourcafe-domain.com/",
-        "telephone": "[YOUR-PHONE-NUMBER]",
+        "telephone": "[+1 (000) 000-0000]",
         "email": "hello@yourcafe-domain.com",
         "servesCuisine": ["Coffee", "Breakfast", "Lunch", "Desserts", "Light Meals"],
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "[Street Address]",
-          "addressLocality": "[City]",
+          "streetAddress": "[Street Number & Street Name]",
+          "addressLocality": "[Neighborhood, City]",
           "postalCode": "[Postal Code]",
           "addressCountry": "[Country]"
         },
@@ -68,16 +70,55 @@
           },
           {
             "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Saturday", "Sunday"],
+            "dayOfWeek": ["Saturday"],
             "opens": "08:30",
             "closes": "20:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Sunday"],
+            "opens": "08:30",
+            "closes": "18:00"
           }
         ]
       }
     </script>
+
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div class="site-shell">
+      <a href="#main-content" class="skip-link">Skip to main content</a>
+
+      <header id="site-header" class="site-header"></header>
+
+      <main id="main-content" class="site-main"></main>
+
+      <div id="site-footer-mount"></div>
+
+      <button
+        type="button"
+        id="go-to-top-btn"
+        class="go-to-top-btn"
+        aria-label="Go to top of page"
+        tabindex="-1"
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m5 12 7-7 7 7" />
+          <path d="M12 19V5" />
+        </svg>
+        <span>Go to Top</span>
+      </button>
+    </div>
+
+    <noscript>
+      <div style="max-width: 720px; margin: 40px auto; padding: 24px; font-family: sans-serif; background: #fff; border: 1px solid #E8DCC8; border-radius: 16px;">
+        <h1>Hearth &amp; Bean Café</h1>
+        <p><strong>Good Coffee. Great Food. Beautiful Moments.</strong></p>
+        <p>A welcoming neighbourhood café serving freshly brewed coffee, seasonal kitchen favourites, and a little warmth in every visit. Please enable JavaScript to browse the interactive menu, contact form, and admin editor.</p>
+      </div>
+    </noscript>
+
+    <script src="script.js" defer></script>
   </body>
 </html>
