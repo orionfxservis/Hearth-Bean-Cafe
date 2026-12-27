@@ -1,0 +1,6 @@
+{
+  "name": "Hearth & Bean Café",
+  "description": "A warm, modern neighborhood café website showcasing freshly brewed coffee, seasonal breakfast and lunch, desserts, our story, and ways to visit or get in touch.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
