@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin
 
-# Replace with your live domain before deploying
-Sitemap: https://yourcafe-domain.com/sitemap.xml
+Sitemap: https://orionfxservis.github.io/Hearth-Bean-Cafe/sitemap.xml

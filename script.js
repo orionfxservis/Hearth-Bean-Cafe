@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'hearth_bean_cafe_content_v2';
+  const STORAGE_KEY = 'hearth_bean_cafe_content_v3';
 
   const LEGACY_IMAGE_MAP = {
     '/src/assets/images/hero_cafe_interior_1798374064335.jpg': 'assets/hero-cafe-interior.jpg',
@@ -89,23 +89,23 @@
       name: 'Hearth & Bean Café',
       tagline: 'Good Coffee. Great Food. Beautiful Moments.',
       shortDescription:
-        'A welcoming neighbourhood café serving freshly brewed coffee, seasonal kitchen favourites, and a little warmth in every visit. Come for the coffee, enjoy the food, and stay for the moments.',
+        'A welcoming neighbourhood café serving freshly brewed coffee, seasonal kitchen favourites, and a little warmth in every visit.',
       phone: '[+1 (000) 000-0000]',
       phoneHref: 'tel:+10000000000',
       email: 'hello@yourcafe-domain.com',
       whatsappNumber: '00000000000',
       whatsappDisplay: '[+1 (000) 000-0000]',
       addressLine1: '[Street Number & Street Name]',
-      addressLine2: '[Neighborhood, City, Postal Code]',
+      addressLine2: '[Neighbourhood, City, Postal Code]',
       country: '[Country]',
       mapsUrl: 'https://maps.google.com/?q=Your+Cafe+Address',
       mapsEmbedUrl: '',
-      domain: 'https://yourcafe-domain.com',
+      domain: 'https://orionfxservis.github.io/Hearth-Bean-Cafe',
       contactFormEndpoint: '',
       hours: [
-        { days: 'Monday – Friday', hours: '07:30 AM – 07:00 PM' },
-        { days: 'Saturday', hours: '08:30 AM – 08:00 PM' },
-        { days: 'Sunday', hours: '08:30 AM – 06:00 PM' },
+        { days: 'Monday – Friday', hours: '[Opening Time – Closing Time]' },
+        { days: 'Saturday', hours: '[Opening Time – Closing Time]' },
+        { days: 'Sunday', hours: '[Opening Time – Closing Time]' },
       ],
       socials: [
         { label: 'Instagram', handle: '@yourcafe', href: 'https://instagram.com/' },
@@ -137,7 +137,7 @@
     },
     popularSection: {
       kicker: 'From the Counter & Kitchen',
-      heading: 'Popular Favorites',
+      heading: 'Popular Favourites',
       note: 'A selection of our most-loved drinks, breakfast plates, and daily bakes. Prices shown are editable placeholders.',
       itemIds: [
         'signature-flat-white',
@@ -162,7 +162,7 @@
           number: '02.',
           title: 'Quality Coffee & Beverages',
           description:
-            'Every espresso shot, hand-poured filter, and chilled matcha is weighed, timed, and brewed to order for balanced flavor in every cup.',
+            'Every espresso shot, hand-poured filter, and chilled matcha is weighed, timed, and brewed to order for balanced flavour in every cup.',
         },
         {
           number: '03.',
@@ -185,7 +185,7 @@
       items: [
         {
           src: 'assets/hero-cafe-interior.jpg',
-          alt: 'Sunlit neighborhood café dining room with oak tables, indoor olive tree, and espresso bar',
+          alt: 'Sunlit neighbourhood café dining room with oak tables, indoor olive tree, and espresso bar',
           caption: 'Calm, sunlit dining room designed for lingering mornings',
           span: 'span-2',
         },
@@ -225,7 +225,7 @@
           author: 'Sample Guest A',
           context: 'Morning Regular · Demo Review',
           quote:
-            'Replace this sample text with a genuine review from a guest highlighting your coffee consistency, favorite morning pastry, and welcoming counter service.',
+            'Replace this sample text with a genuine review from a guest highlighting your coffee consistency, favourite morning pastry, and welcoming counter service.',
         },
         {
           id: 'demo-2',
@@ -246,7 +246,7 @@
     locationSection: {
       kicker: 'Location & Hours',
       heading: 'Visit Us',
-      hoursNote: 'Sample schedule — update with your actual opening hours.',
+      hoursNote: 'Placeholder schedule — update with your actual opening hours in Admin → Business & Contact.',
       mapPlaceholderNote:
         'Replace this placeholder with your live Google Maps embed URL in Admin → Business & Contact once your street address is finalized.',
     },
@@ -289,7 +289,7 @@
           number: '03.',
           title: 'A Place for Everyone',
           description:
-            'A good neighborhood café belongs to its community—quiet enough for a morning book, warm enough for weekend family tables.',
+            'A good neighbourhood café belongs to its community—quiet enough for a morning book, warm enough for weekend family tables.',
         },
       ],
       qualityKicker: 'Fresh Ingredients',
@@ -297,7 +297,7 @@
       qualityParagraph1:
         'Good food does not need unnecessary complication. We focus on crisp greens, warm crusty bread, fresh herbs, pasture eggs, and small-batch baking timed so plates reach the table at their best.',
       qualityParagraph2:
-        'Our kitchen pairs naturally with our coffee bar—from buttery morning pastries alongside cappuccino to savory flatbreads and chilled iced drinks for relaxed midday lunches.',
+        'Our kitchen pairs naturally with our coffee bar—from buttery morning pastries alongside cappuccino to savoury flatbreads and chilled iced drinks for relaxed midday lunches.',
       qualityImage: 'assets/breakfast-brunch-plate.jpg',
       qualityImageAlt: 'Fresh breakfast avocado sourdough and flaky croissant on linen table',
       commitmentKicker: 'Our Brand Promise',
@@ -354,7 +354,7 @@
         description:
           'Thick strained yogurt layered with house-baked oat granola, orchard berries, toasted almonds, and raw wildflower honey.',
         pricePlaceholder: '$XX.XX',
-        note: 'House Favorite',
+        note: 'House Favourite',
         image: 'assets/bakery-dessert-slice.jpg',
         imageAlt: 'Morning café plate on soft linen table in natural daylight',
       },
@@ -396,7 +396,7 @@
         description:
           'Toasted farmhouse loaf layered with basil walnut pesto, roasted tomatoes, fresh basil leaves, and warm provolone.',
         pricePlaceholder: '$XX.XX',
-        note: 'House Favorite',
+        note: 'House Favourite',
         image: 'assets/lunch-artisan-bowl.jpg',
         imageAlt: 'Warm café lunch plate with sourdough bread and seasonal vegetables',
       },
@@ -429,7 +429,7 @@
         description:
           'Hand-poured filter coffee showcasing clean seasonal tasting notes of toasted hazelnut, cocoa, and soft stone fruit.',
         pricePlaceholder: '$XX.XX',
-        note: 'House Favorite',
+        note: 'House Favourite',
         image: 'assets/coffee-latte-pour.jpg',
         imageAlt: 'Specialty coffee poured fresh at the wooden espresso bar',
       },
@@ -514,7 +514,7 @@
         description:
           'Crisp laminated pastry swirled with browned butter, brown sugar, and freshly cracked Swedish cardamom.',
         pricePlaceholder: '$XX.XX',
-        note: 'House Favorite',
+        note: 'House Favourite',
         image: 'assets/bakery-dessert-slice.jpg',
         imageAlt: 'Flaky cardamom pastry swirl served beside dessert plate and brass fork',
       },
@@ -563,7 +563,7 @@
         name: 'Cheddar & Rosemary Scone',
         category: 'Snacks & Light Meals',
         description:
-          'Tender savory buttermilk scone baked with sharp cheddar and garden rosemary, served warm with herb cream cheese.',
+          'Tender savoury buttermilk scone baked with sharp cheddar and garden rosemary, served warm with herb cream cheese.',
         pricePlaceholder: '$XX.XX',
         image: 'assets/bakery-dessert-slice.jpg',
         imageAlt: 'Freshly baked café pastry served on cream plate',
@@ -817,7 +817,9 @@
   function renderImage(src, alt, className = 'img-cover', loading = 'lazy') {
     const safeSrc = escapeHtml(safeUrl(src, 'assets/hero-cafe-interior.jpg'));
     const safeAlt = escapeHtml(alt || 'Hearth & Bean Café');
-    return `<img src="${safeSrc}" alt="${safeAlt}" loading="${loading}" referrerpolicy="no-referrer" class="${className}" data-fallback-label="${safeAlt}" />`;
+    const perfAttrs =
+      loading === 'eager' ? 'fetchpriority="high" decoding="sync"' : 'decoding="async"';
+    return `<img src="${safeSrc}" alt="${safeAlt}" loading="${loading}" ${perfAttrs} referrerpolicy="no-referrer" class="${className}" data-fallback-label="${safeAlt}" />`;
   }
 
   function attachImageFallbacks(container) {
@@ -1181,12 +1183,17 @@
           <div class="gallery-grid">
             ${c.gallery.items
               .map(
-                (photo) => `
+                (photo, idx) => `
                 <figure class="gallery-card ${photo.span === 'span-2' ? 'span-2' : ''}">
-                  <div class="gallery-img-wrap">
-                    ${renderImage(photo.src, photo.alt, 'img-cover', 'lazy')}
-                  </div>
-                  <figcaption class="gallery-caption">${escapeHtml(photo.caption)}</figcaption>
+                  <button type="button" class="gallery-trigger" data-gallery-index="${idx}" aria-label="View larger photo: ${escapeHtml(photo.caption)}">
+                    <div class="gallery-img-wrap">
+                      ${renderImage(photo.src, photo.alt, 'img-cover', 'lazy')}
+                    </div>
+                  </button>
+                  <figcaption class="gallery-caption-row">
+                    <span>${escapeHtml(photo.caption)}</span>
+                    <span class="gallery-caption-hint">View</span>
+                  </figcaption>
                 </figure>`
               )
               .join('')}
@@ -1236,6 +1243,11 @@
         if (el) el.scrollIntoView({ behavior: 'smooth' });
       });
     }
+    mainEl.querySelectorAll('[data-gallery-index]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openLightbox(Number(btn.getAttribute('data-gallery-index')), btn);
+      });
+    });
     attachImageFallbacks(mainEl);
   }
 
@@ -1417,7 +1429,14 @@
       </div>
 
       <section class="container" style="padding-bottom:4rem;">
-        ${sectionsHtml}
+        ${
+          sectionsHtml ||
+          `<div class="surface-card" style="text-align:center;padding:3rem 1.5rem;">
+            <h2 style="font-size:1.35rem;margin-bottom:0.5rem;">No items in this category yet</h2>
+            <p style="font-size:0.875rem;color:var(--muted-brown);margin-bottom:1.25rem;">Try another category or add new dishes inside the Admin Editor.</p>
+            <button type="button" data-menu-tab="All" class="btn btn-md btn-coffee">Show All Categories</button>
+          </div>`
+        }
         <div class="menu-banner">
           <div>
             <h2 style="font-size:1.35rem;margin-bottom:0.35rem;">${escapeHtml(c.menuPage.footerHeading)}</h2>
@@ -1462,9 +1481,13 @@
     const e = state.contactErrors;
     const st = state.contactSubmitState;
 
-    const directWaHref = `https://wa.me/${escapeHtml(info.whatsappNumber)}?text=${encodeURIComponent(
-      `Hello ${info.name}, I have a question about visiting.`
-    )}`;
+    const waDigits = String(info.whatsappNumber || '').replace(/\D/g, '');
+    const waConfigured = waDigits.length >= 7 && !/^0+$/.test(waDigits);
+    const directWaHref = waConfigured
+      ? `https://wa.me/${escapeHtml(waDigits)}?text=${encodeURIComponent(
+          `Hello ${info.name}, I have a question about visiting.`
+        )}`
+      : '#contact';
 
     const errHtml = (field) =>
       e[field]
@@ -1486,7 +1509,11 @@
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:0.75rem;padding-top:0.25rem;">
             <a href="${escapeHtml(st.mailtoHref)}" class="btn btn-sm btn-coffee">${ICONS.mail} Open Email Draft</a>
-            <a href="${escapeHtml(st.whatsappHref)}" target="_blank" rel="noreferrer" class="btn btn-sm btn-forest">${ICONS.message} Send via WhatsApp</a>
+            ${
+              waConfigured
+                ? `<a href="${escapeHtml(st.whatsappHref)}" target="_blank" rel="noreferrer" class="btn btn-sm btn-forest">${ICONS.message} Send via WhatsApp</a>`
+                : `<span style="font-size:0.75rem;color:var(--muted-brown);align-self:center;">Set your real WhatsApp number in Admin to enable WhatsApp drafts.</span>`
+            }
           </div>
         </div>
       `;
@@ -1547,10 +1574,17 @@
               </div>
             </div>
             <div style="padding-top:1rem;border-top:1px solid var(--beige);display:flex;flex-direction:column;gap:0.75rem;">
-              <a href="${directWaHref}" target="_blank" rel="noreferrer" class="btn btn-md btn-forest" style="width:100%;">
-                ${ICONS.message} Message on WhatsApp
-              </a>
-              <p style="font-size:0.75rem;color:var(--muted-brown);text-align:center;">WhatsApp: ${escapeHtml(info.whatsappDisplay)}</p>
+              ${
+                waConfigured
+                  ? `<a href="${directWaHref}" target="_blank" rel="noreferrer" class="btn btn-md btn-forest" style="width:100%;">
+                      ${ICONS.message} Message on WhatsApp
+                    </a>
+                    <p style="font-size:0.75rem;color:var(--muted-brown);text-align:center;">WhatsApp: ${escapeHtml(info.whatsappDisplay)}</p>`
+                  : `<button type="button" id="wa-placeholder-btn" class="btn btn-md btn-outline-coffee" style="width:100%;">
+                      ${ICONS.message} WhatsApp Placeholder (${escapeHtml(info.whatsappDisplay)})
+                    </button>
+                    <p id="wa-placeholder-note" style="font-size:0.75rem;color:var(--muted-brown);text-align:center;">Add your real WhatsApp digits in Admin → Business &amp; Contact to activate direct chat.</p>`
+              }
             </div>
             <div style="padding-top:1rem;border-top:1px solid var(--beige);">
               <p class="kicker" style="color:var(--muted-brown);margin-bottom:0.75rem;">Social Media</p>
@@ -1572,30 +1606,30 @@
               <div class="form-grid-2">
                 <div>
                   <label class="field-label" for="contact-name">Full Name *</label>
-                  <input id="contact-name" name="name" type="text" required value="${escapeHtml(v.name)}" placeholder="Your name" class="field-input${e.name ? ' is-error' : ''}" />
+                  <input id="contact-name" name="name" type="text" required value="${escapeHtml(v.name)}" placeholder="Your name" aria-invalid="${e.name ? 'true' : 'false'}"${e.name ? ' aria-describedby="contact-name-error"' : ''} class="field-input${e.name ? ' is-error' : ''}" />
                   ${errHtml('name')}
                 </div>
                 <div>
                   <label class="field-label" for="contact-email">Email Address *</label>
-                  <input id="contact-email" name="email" type="email" required value="${escapeHtml(v.email)}" placeholder="you@example.com" class="field-input${e.email ? ' is-error' : ''}" />
+                  <input id="contact-email" name="email" type="email" required value="${escapeHtml(v.email)}" placeholder="you@example.com" aria-invalid="${e.email ? 'true' : 'false'}"${e.email ? ' aria-describedby="contact-email-error"' : ''} class="field-input${e.email ? ' is-error' : ''}" />
                   ${errHtml('email')}
                 </div>
               </div>
               <div class="form-grid-2">
                 <div>
                   <label class="field-label" for="contact-phone">Phone Number</label>
-                  <input id="contact-phone" name="phone" type="tel" value="${escapeHtml(v.phone)}" placeholder="Optional" class="field-input${e.phone ? ' is-error' : ''}" />
+                  <input id="contact-phone" name="phone" type="tel" value="${escapeHtml(v.phone)}" placeholder="Optional" aria-invalid="${e.phone ? 'true' : 'false'}"${e.phone ? ' aria-describedby="contact-phone-error"' : ''} class="field-input${e.phone ? ' is-error' : ''}" />
                   ${errHtml('phone')}
                 </div>
                 <div>
                   <label class="field-label" for="contact-subject">Subject *</label>
-                  <input id="contact-subject" name="subject" type="text" required value="${escapeHtml(v.subject)}" placeholder="General inquiry, table question, etc." class="field-input${e.subject ? ' is-error' : ''}" />
+                  <input id="contact-subject" name="subject" type="text" required value="${escapeHtml(v.subject)}" placeholder="General inquiry, table question, etc." aria-invalid="${e.subject ? 'true' : 'false'}"${e.subject ? ' aria-describedby="contact-subject-error"' : ''} class="field-input${e.subject ? ' is-error' : ''}" />
                   ${errHtml('subject')}
                 </div>
               </div>
               <div>
                 <label class="field-label" for="contact-message">Message *</label>
-                <textarea id="contact-message" name="message" rows="5" required placeholder="Write your question or note here..." class="field-input${e.message ? ' is-error' : ''}">${escapeHtml(v.message)}</textarea>
+                <textarea id="contact-message" name="message" rows="5" required placeholder="Write your question or note here..." aria-invalid="${e.message ? 'true' : 'false'}"${e.message ? ' aria-describedby="contact-message-error"' : ''} class="field-input${e.message ? ' is-error' : ''}">${escapeHtml(v.message)}</textarea>
                 ${errHtml('message')}
               </div>
               ${statusHtml}
@@ -1618,6 +1652,26 @@
       </section>
     `;
 
+    const waBtn = document.getElementById('wa-placeholder-btn');
+    if (waBtn) {
+      waBtn.addEventListener('click', () => {
+        const note = document.getElementById('wa-placeholder-note');
+        if (note) {
+          note.innerHTML =
+            'WhatsApp chat is not active yet. Enter your real number (with country code, digits only) in <button type="button" id="wa-open-admin" style="text-decoration:underline;font-weight:600;color:var(--coffee);background:none;border:0;padding:0;cursor:pointer;">Admin → Business &amp; Contact</button> to enable it.';
+          note.setAttribute('role', 'status');
+          note.style.color = 'var(--espresso)';
+          const openAdminBtn = document.getElementById('wa-open-admin');
+          if (openAdminBtn) {
+            openAdminBtn.addEventListener('click', () => {
+              state.adminTab = 'business';
+              navigate('admin');
+            });
+          }
+        }
+      });
+    }
+
     const form = document.getElementById('contact-form');
     if (form) {
       form.querySelectorAll('input, textarea').forEach((input) => {
@@ -1626,6 +1680,8 @@
           if (state.contactErrors[input.name]) {
             delete state.contactErrors[input.name];
             input.classList.remove('is-error');
+            input.setAttribute('aria-invalid', 'false');
+            input.removeAttribute('aria-describedby');
             const errEl = document.getElementById(`contact-${input.name}-error`);
             if (errEl) errEl.remove();
           }
@@ -1661,7 +1717,7 @@
           state.contactSubmitState = {
             kind: 'needs-endpoint',
             mailtoHref: `mailto:${info.email}?subject=${encodeURIComponent(vals.subject.trim())}&body=${encodeURIComponent(body)}`,
-            whatsappHref: `https://wa.me/${info.whatsappNumber}?text=${encodeURIComponent(`${vals.subject.trim()}\n\n${body}`)}`,
+            whatsappHref: `https://wa.me/${waDigits}?text=${encodeURIComponent(`${vals.subject.trim()}\n\n${body}`)}`,
           };
           renderContactPage();
           return;
@@ -1927,7 +1983,7 @@
           <div class="admin-card-head">
             <div>
               <h2 style="font-size:1.5rem;">Menu Items (${c.menuItems.length})</h2>
-              <p style="font-size:0.75rem;color:var(--muted-brown);margin-top:0.2rem;">Toggle the star button to feature an item in Popular Favorites on the Home page.</p>
+              <p style="font-size:0.75rem;color:var(--muted-brown);margin-top:0.2rem;">Toggle the star button to feature an item in Popular Favourites on the Home page.</p>
             </div>
             <button type="button" data-action="add-menu-item" class="btn btn-md btn-forest">${ICONS.plus} Add Menu Item</button>
           </div>
@@ -1965,7 +2021,7 @@
                       <select data-bind="menuItems.${realIdx}.note" class="field-input">
                         <option value=""${!item.note ? ' selected' : ''}>None</option>
                         <option value="Popular"${item.note === 'Popular' ? ' selected' : ''}>Popular</option>
-                        <option value="House Favorite"${item.note === 'House Favorite' ? ' selected' : ''}>House Favorite</option>
+                        <option value="House Favourite"${item.note === 'House Favourite' ? ' selected' : ''}>House Favourite</option>
                         <option value="Seasonal"${item.note === 'Seasonal' ? ' selected' : ''}>Seasonal</option>
                       </select>
                     </div>
@@ -2152,7 +2208,7 @@
         const itemId = btn.getAttribute('data-item-id');
 
         if (action === 'add-hour') {
-          state.content.info.hours.push({ days: 'New Days', hours: '09:00 AM – 05:00 PM' });
+          state.content.info.hours.push({ days: 'New Days', hours: '[Opening Time – Closing Time]' });
         } else if (action === 'remove-hour') {
           state.content.info.hours.splice(idx, 1);
         } else if (action === 'add-social') {
@@ -2179,7 +2235,7 @@
             id: `item-${Date.now()}`,
             name: 'New Menu Item',
             category: cat,
-            description: 'Short description of ingredients and flavor profile.',
+            description: 'Short description of ingredients and flavour profile.',
             pricePlaceholder: '$0.00',
             image: 'assets/coffee-latte-pour.jpg',
             imageAlt: 'Café food or beverage item',
@@ -2408,7 +2464,98 @@
   });
 
   window.addEventListener('scroll', handleScroll, { passive: true });
-  window.addEventListener('resize', handleScroll, { passive: true });
+  window.addEventListener(
+    'resize',
+    () => {
+      if (window.innerWidth >= 768 && state.mobileMenuOpen) {
+        state.mobileMenuOpen = false;
+        renderHeader();
+      }
+      handleScroll();
+    },
+    { passive: true }
+  );
+
+  /* ------------------------------------------------------------------------
+     Accessible Gallery Lightbox Controller
+     ------------------------------------------------------------------------ */
+  const lightboxEl = document.getElementById('gallery-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxCounter = document.getElementById('lightbox-counter');
+  const lightboxPrev = document.getElementById('lightbox-prev');
+  const lightboxNext = document.getElementById('lightbox-next');
+  let lightboxIndex = 0;
+  let lastTriggerEl = null;
+
+  function updateLightboxFrame() {
+    const items = state.content.gallery.items || [];
+    if (items.length === 0) return;
+    lightboxIndex = (lightboxIndex + items.length) % items.length;
+    const photo = items[lightboxIndex];
+    if (lightboxImg) {
+      lightboxImg.src = safeUrl(photo.src, 'assets/hero-cafe-interior.jpg');
+      lightboxImg.alt = photo.alt || photo.caption || 'Café photo';
+    }
+    if (lightboxCaption) lightboxCaption.textContent = photo.caption || '';
+    if (lightboxCounter) lightboxCounter.textContent = `${lightboxIndex + 1} / ${items.length}`;
+  }
+
+  function openLightbox(index, trigger) {
+    if (!lightboxEl || state.content.gallery.items.length === 0) return;
+    lastTriggerEl = trigger || null;
+    lightboxIndex = index;
+    updateLightboxFrame();
+    lightboxEl.hidden = false;
+    document.body.style.overflow = 'hidden';
+    const closeBtn = lightboxEl.querySelector('.lightbox-close');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightboxEl || lightboxEl.hidden) return;
+    lightboxEl.hidden = true;
+    document.body.style.overflow = '';
+    if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+      lastTriggerEl.focus();
+    }
+  }
+
+  if (lightboxEl) {
+    lightboxEl.querySelectorAll('[data-lightbox-close="true"]').forEach((el) => {
+      el.addEventListener('click', closeLightbox);
+    });
+    if (lightboxPrev) {
+      lightboxPrev.addEventListener('click', () => {
+        lightboxIndex -= 1;
+        updateLightboxFrame();
+      });
+    }
+    if (lightboxNext) {
+      lightboxNext.addEventListener('click', () => {
+        lightboxIndex += 1;
+        updateLightboxFrame();
+      });
+    }
+  }
+
+  document.addEventListener('keydown', (ev) => {
+    if (lightboxEl && !lightboxEl.hidden) {
+      if (ev.key === 'Escape') closeLightbox();
+      else if (ev.key === 'ArrowLeft') {
+        lightboxIndex -= 1;
+        updateLightboxFrame();
+      } else if (ev.key === 'ArrowRight') {
+        lightboxIndex += 1;
+        updateLightboxFrame();
+      }
+      return;
+    }
+    if (ev.key === 'Escape' && state.mobileMenuOpen) {
+      state.mobileMenuOpen = false;
+      renderHeader();
+    }
+  });
 
   // Initial mount
   renderApp();
