@@ -4,13 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#6F4E37" />
-    <title>Hearth &amp; Bean Café – Good Coffee. Great Food. Beautiful Moments.</title>
+    <title>Hearth &amp; Bean Café – Good Coffee &amp; Seasonal Kitchen</title>
     <meta
       name="description"
-      content="A welcoming neighbourhood café serving freshly brewed coffee, seasonal kitchen favourites, and a little warmth in every visit."
+      content="Welcome to Hearth &amp; Bean Café, a neighbourhood café serving freshly brewed coffee, seasonal food, and warm hospitality every day. Visit us today."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://orionfxservis.github.io/Hearth-Bean-Cafe/" />
+
+    <!-- Favicons & App Icons (PNG fallbacks for WhatsApp, iOS & browsers) -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
     <link
       rel="icon"
       type="image/svg+xml"
@@ -20,26 +25,31 @@
     <!-- Preload LCP Hero Image -->
     <link rel="preload" as="image" href="assets/hero-cafe-interior.jpg" fetchpriority="high" />
 
-    <!-- OpenGraph Social Sharing Metadata -->
+    <!-- OpenGraph Social Sharing Metadata (WhatsApp / Facebook / LinkedIn) -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Hearth &amp; Bean Café" />
-    <meta property="og:title" content="Hearth &amp; Bean Café – Good Coffee. Great Food. Beautiful Moments." />
+    <meta property="og:title" content="Hearth &amp; Bean Café – Good Coffee &amp; Seasonal Kitchen" />
     <meta
       property="og:description"
-      content="A welcoming neighbourhood café serving freshly brewed coffee, seasonal kitchen favourites, and a little warmth in every visit."
+      content="Welcome to Hearth &amp; Bean Café, a neighbourhood café serving freshly brewed coffee, seasonal food, and warm hospitality every day. Visit us today."
     />
     <meta property="og:url" content="https://orionfxservis.github.io/Hearth-Bean-Cafe/" />
-    <meta property="og:image" content="https://orionfxservis.github.io/Hearth-Bean-Cafe/assets/hero-cafe-interior.jpg" />
+    <meta property="og:image" content="https://orionfxservis.github.io/Hearth-Bean-Cafe/assets/og-image.jpg" />
+    <meta property="og:image:secure_url" content="https://orionfxservis.github.io/Hearth-Bean-Cafe/assets/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Sunlit Hearth &amp; Bean Café interior with oak tables, indoor plants, and espresso bar" />
 
     <!-- Twitter / X Card Metadata -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Hearth &amp; Bean Café – Good Coffee. Great Food. Beautiful Moments." />
+    <meta name="twitter:title" content="Hearth &amp; Bean Café – Good Coffee &amp; Seasonal Kitchen" />
     <meta
       name="twitter:description"
-      content="A welcoming neighbourhood café serving freshly brewed coffee, seasonal kitchen favourites, and a little warmth in every visit."
+      content="Welcome to Hearth &amp; Bean Café, a neighbourhood café serving freshly brewed coffee, seasonal food, and warm hospitality every day. Visit us today."
     />
-    <meta name="twitter:image" content="https://orionfxservis.github.io/Hearth-Bean-Cafe/assets/hero-cafe-interior.jpg" />
+    <meta name="twitter:image" content="https://orionfxservis.github.io/Hearth-Bean-Cafe/assets/og-image.jpg" />
     <meta name="twitter:image:alt" content="Sunlit Hearth &amp; Bean Café interior with oak tables, indoor plants, and espresso bar" />
 
     <!-- Google Fonts: Fraunces (Display) & Plus Jakarta Sans (Body) -->
@@ -50,22 +60,28 @@
       rel="stylesheet"
     />
 
-    <!-- LocalBusiness / CafeOrCoffeeShop Structured Data (Update placeholders before publishing) -->
+    <!-- LocalBusiness / CafeOrCoffeeShop Structured Data (Add real address, phone & hours before launch) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "CafeOrCoffeeShop",
+        "@type": ["CafeOrCoffeeShop", "LocalBusiness"],
+        "@id": "https://orionfxservis.github.io/Hearth-Bean-Cafe/#cafe",
         "name": "Hearth & Bean Café",
         "description": "A welcoming neighbourhood café serving freshly brewed coffee, seasonal kitchen favourites, and a little warmth in every visit.",
         "url": "https://orionfxservis.github.io/Hearth-Bean-Cafe/",
-        "image": "https://orionfxservis.github.io/Hearth-Bean-Cafe/assets/hero-cafe-interior.jpg",
+        "logo": "https://orionfxservis.github.io/Hearth-Bean-Cafe/assets/icon-512.png",
+        "image": [
+          "https://orionfxservis.github.io/Hearth-Bean-Cafe/assets/og-image.jpg",
+          "https://orionfxservis.github.io/Hearth-Bean-Cafe/assets/hero-cafe-interior.jpg"
+        ],
+        "hasMenu": "https://orionfxservis.github.io/Hearth-Bean-Cafe/menu.html",
         "servesCuisine": ["Coffee", "Breakfast", "Lunch", "Desserts", "Light Meals"]
       }
     </script>
 
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
+  <body data-default-page="home">
     <div class="site-shell">
       <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -119,7 +135,8 @@
       <div style="max-width: 720px; margin: 40px auto; padding: 24px; font-family: sans-serif; background: #fff; border: 1px solid #E8DCC8; border-radius: 16px;">
         <h1>Hearth &amp; Bean Café</h1>
         <p><strong>Good Coffee. Great Food. Beautiful Moments.</strong></p>
-        <p>A welcoming neighbourhood café serving freshly brewed coffee, seasonal kitchen favourites, and a little warmth in every visit. Please enable JavaScript to browse the interactive menu, contact form, and admin editor.</p>
+        <p>A welcoming neighbourhood café serving freshly brewed coffee, seasonal kitchen favourites, and a little warmth in every visit. Please enable JavaScript to browse the interactive menu, gallery, and contact form.</p>
+        <p><a href="about.html">About Us</a> · <a href="menu.html">Our Menu</a> · <a href="contact.html">Contact</a></p>
       </div>
     </noscript>
 

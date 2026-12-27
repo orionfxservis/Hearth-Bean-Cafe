@@ -40,34 +40,39 @@
   const PAGE_SEO = {
     home: {
       hash: '#home',
+      file: '',
       label: 'Home',
-      title: 'Hearth & Bean Café – Good Coffee. Great Food. Beautiful Moments.',
+      title: 'Hearth & Bean Café – Good Coffee & Seasonal Kitchen',
       description:
-        'A welcoming neighbourhood café serving freshly brewed coffee, seasonal kitchen favourites, and a little warmth in every visit.',
+        'Welcome to Hearth & Bean Café, a neighbourhood café serving freshly brewed coffee, seasonal food, and warm hospitality every day. Visit us today.',
     },
     about: {
       hash: '#about',
+      file: 'about.html',
       label: 'About Us',
       title: 'About Us – Our Story & Philosophy | Hearth & Bean Café',
       description:
-        'Discover Hearth & Bean Café, our philosophy, mission and vision, values, fresh ingredients, and brand promise.',
+        'Discover the story, philosophy, values, and brand promise behind Hearth & Bean Café, our neighbourhood gathering place for fresh coffee and food.',
     },
     menu: {
       hash: '#menu',
+      file: 'menu.html',
       label: 'Our Menu',
-      title: 'Our Menu – Breakfast, Lunch, Coffee & Desserts | Hearth & Bean Café',
+      title: 'Our Menu – Coffee, Food & Desserts | Hearth & Bean Café',
       description:
-        'Explore our digital café menu featuring breakfast plates, lunch flatbreads, espresso and hot drinks, cold beverages, desserts, and light meals.',
+        'Browse the Hearth & Bean Café menu featuring breakfast, lunch, hot coffee, cold beverages, desserts, and light meals made fresh every day.',
     },
     contact: {
       hash: '#contact',
+      file: 'contact.html',
       label: 'Contact',
-      title: 'Contact & Visit Us – Hours, Location & Inquiries | Hearth & Bean Café',
+      title: 'Contact & Visit Us | Hearth & Bean Café',
       description:
-        'Find opening hours, directions, WhatsApp contact options, and our inquiry form to get in touch with Hearth & Bean Café.',
+        'Get in touch with Hearth & Bean Café for opening hours, location directions, WhatsApp inquiries, and questions about visiting our neighbourhood café.',
     },
     admin: {
       hash: '#admin',
+      file: '',
       label: 'Admin',
       title: 'Admin Editor | Hearth & Bean Café',
       description:
@@ -771,10 +776,12 @@
     const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
     if (['home', 'about', 'menu', 'contact', 'admin'].includes(hash)) return hash;
     const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
-    if (path.endsWith('/about')) return 'about';
-    if (path.endsWith('/menu')) return 'menu';
-    if (path.endsWith('/contact')) return 'contact';
-    if (path.endsWith('/admin')) return 'admin';
+    if (path.endsWith('/about') || path.endsWith('/about.html')) return 'about';
+    if (path.endsWith('/menu') || path.endsWith('/menu.html')) return 'menu';
+    if (path.endsWith('/contact') || path.endsWith('/contact.html')) return 'contact';
+    if (path.endsWith('/admin') || path.endsWith('/admin.html')) return 'admin';
+    const defaultPage = (document.body.dataset.defaultPage || '').toLowerCase();
+    if (['home', 'about', 'menu', 'contact', 'admin'].includes(defaultPage)) return defaultPage;
     return 'home';
   }
 
@@ -798,12 +805,17 @@
         : seo.title.replace('Hearth & Bean Café', cafeName);
     document.title = title;
 
+    const baseDomain = String(state.content.info.domain || 'https://orionfxservis.github.io/Hearth-Bean-Cafe').replace(/\/+$/, '');
+    const pageUrl = `${baseDomain}/${seo.file || ''}`;
+
     const setMeta = (selector, val, attr = 'content') => {
       const el = document.querySelector(selector);
       if (el) el.setAttribute(attr, val);
     };
 
     setMeta('meta[name="description"]', seo.description);
+    setMeta('link[rel="canonical"]', pageUrl, 'href');
+    setMeta('meta[property="og:url"]', pageUrl);
     setMeta('meta[property="og:title"]', title);
     setMeta('meta[property="og:description"]', seo.description);
     setMeta('meta[name="twitter:title"]', title);
@@ -868,14 +880,14 @@
           <button type="button" data-nav="menu" class="btn btn-nav header-cta ${state.isScrolledPastHero ? 'btn-cream' : 'btn-coffee'}">
             Explore Menu
           </button>
-          <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="${state.mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}" aria-expanded="${state.mobileMenuOpen}">
+          <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="${state.mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}" aria-expanded="${state.mobileMenuOpen}" aria-controls="mobile-nav-drawer">
             ${state.mobileMenuOpen ? ICONS.x : ICONS.menu}
           </button>
         </div>
       </div>
       ${
         state.mobileMenuOpen
-          ? `<div class="mobile-drawer">
+          ? `<div id="mobile-nav-drawer" class="mobile-drawer">
               <nav class="mobile-drawer-nav" aria-label="Mobile navigation">
                 ${mobileLinksHtml}
                 <button type="button" data-nav="menu" class="btn btn-md ${state.isScrolledPastHero ? 'btn-cream' : 'btn-coffee'}" style="width:100%;margin-top:0.75rem;">
@@ -2541,19 +2553,37 @@
 
   document.addEventListener('keydown', (ev) => {
     if (lightboxEl && !lightboxEl.hidden) {
-      if (ev.key === 'Escape') closeLightbox();
-      else if (ev.key === 'ArrowLeft') {
+      if (ev.key === 'Escape') {
+        closeLightbox();
+      } else if (ev.key === 'ArrowLeft') {
         lightboxIndex -= 1;
         updateLightboxFrame();
       } else if (ev.key === 'ArrowRight') {
         lightboxIndex += 1;
         updateLightboxFrame();
+      } else if (ev.key === 'Tab') {
+        const focusable = Array.from(
+          lightboxEl.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')
+        );
+        if (focusable.length > 0) {
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (ev.shiftKey && document.activeElement === first) {
+            ev.preventDefault();
+            last.focus();
+          } else if (!ev.shiftKey && document.activeElement === last) {
+            ev.preventDefault();
+            first.focus();
+          }
+        }
       }
       return;
     }
     if (ev.key === 'Escape' && state.mobileMenuOpen) {
       state.mobileMenuOpen = false;
       renderHeader();
+      const toggleBtn = document.getElementById('mobile-menu-toggle');
+      if (toggleBtn) toggleBtn.focus();
     }
   });
 

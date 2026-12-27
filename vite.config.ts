@@ -14,7 +14,15 @@ export default defineConfig(() => {
           if (!fs.existsSync(distDir)) {
             fs.mkdirSync(distDir, {recursive: true});
           }
-          for (const file of ['style.css', 'script.js', 'robots.txt', 'sitemap.xml']) {
+          for (const file of [
+            'about.html',
+            'menu.html',
+            'contact.html',
+            'style.css',
+            'script.js',
+            'robots.txt',
+            'sitemap.xml',
+          ]) {
             const src = path.resolve(__dirname, file);
             if (fs.existsSync(src)) {
               fs.copyFileSync(src, path.resolve(distDir, file));
